@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Filter System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Product Store</h1>
+
+      <!-- Filters Section -->
+      <div class="filters">
+        <div class="filter-group">
+          <label>Category:</label>
+          <button class="filter-btn" onclick="filterByCategory('all')">
+            All
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('electronics')">
+            Electronics
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('clothing')">
+            Clothing
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('books')">
+            Books
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <label>Price Range:</label>
+          <button class="filter-btn" onclick="filterByPrice(0, 10000)">
+            Under ₹10,000
+          </button>
+          <button class="filter-btn" onclick="filterByPrice(10000, 50000)">
+            ₹10k - ₹50k
+          </button>
+          <button class="filter-btn" onclick="filterByPrice(50000, Infinity)">
+            Above ₹50k
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <label>Search:</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+            onkeyup="searchProducts()"
+          />
+        </div>
+
+        <div class="filter-group">
+          <label>Sort By:</label>
+          <button class="filter-btn" onclick="sortProducts('price-low')">
+            Price: Low to High
+          </button>
+          <button class="filter-btn">Price: High to Low</button>
+          <button class="filter-btn">Highest Rated</button>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="stats">
+        <div class="stat-box">
+          <h3 id="totalProducts">0</h3>
+          <p>Total Products</p>
+        </div>
+        <div class="stat-box">
+          <h3 id="avgPrice">₹0</h3>
+          <p>Average Price</p>
+        </div>
+        <div class="stat-box">
+          <h3 id="highestPrice">₹0</h3>
+          <p>Highest Price</p>
+        </div>
+      </div>
+
+      <!-- Products Display -->
+      <div id="productsContainer" class="products-grid"></div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <h3>Cart Summary</h3>
+        <p>Items in cart: <span id="cartCount">0</span></p>
+        <p>Total Amount: <span id="cartTotal">₹0</span></p>
+      </div>
+
+      <script src="script.js"></script>
+    </div>
+  </body>
+</html>
